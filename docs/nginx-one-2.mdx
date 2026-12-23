@@ -506,14 +506,14 @@ But for this lab, we have automated this process for you. Click on *Back* and th
 
     <Docker
         name="nginx-plus-2"
-        desc="NGINX Plus R36 with Agent."
-        image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+        desc="NGINX Plus R37 with Agent."
+        image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
         env={[
             { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
             { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
             { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
             { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-            { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}` },
+            { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}`, resolveTemplates: true },
             { name: "NGINX_LICENSE_JWT", isVariable: true, isSecret: true }
         ]}
         attrs={[
@@ -580,14 +580,14 @@ Now that we have added our first NGINX Plus instance to the Config Sync Group, l
 
     <Docker
         name="nginx-plus-3"
-        desc="NGINX Plus R36 with Agent."
-        image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+        desc="NGINX Plus R37 with Agent."
+        image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
         env={[
             { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
             { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
             { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
             { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-            { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}` },
+            { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}`, resolveTemplates: true },
             { name: "NGINX_LICENSE_JWT", isVariable: true, isSecret: true }
         ]}
         attrs={[
@@ -695,14 +695,14 @@ To remove an NGINX Plus instance from this Config Sync Group:
 
     <Docker
         name="nginx-plus-3"
-        desc="NGINX Plus R36 with Agent."
-        image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+        desc="NGINX Plus R37 with Agent."
+        image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
         env={[
             { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
             { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
             { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
             { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-            { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}` },
+            { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}`, resolveTemplates: true },
             { name: "NGINX_LICENSE_JWT", isVariable: true, isSecret: true }
         ]}
         attrs={[
@@ -710,8 +710,6 @@ To remove an NGINX Plus instance from this Config Sync Group:
             { name: "volume", value: `${process.env["CONTAINER_MOUNT_BASE_DIR"]}/nginx-api.conf:/etc/nginx/conf.d/nginx-api.conf` }
         ]}
     />
-
-    > **Note:** If the instance above shows a green **Run** button, you will need to refresh the lab guide page, then click the *Stop* button.
 
 1. Navigate to the *Details* view of your **<GetVariable name="petname" />** Config Sync Group.
 
@@ -825,13 +823,13 @@ the Config Sync Group.
         <Docker
             name="nginx-oss-1"
             desc="NGINX OSS 1.29.3 with Agent."
-            image="docker-registry.nginx.com/nginx/agentv3:1.29.3-alpine"
+            image="docker-registry.nginx.com/nginx/agentv3:1.31.1-alpine"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
                 { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
                 { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}-oss` },
+                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}-oss`, resolveTemplates: true },
             ]}
             attrs={[
                 { name: "volume", value: `${process.env["CONTAINER_MOUNT_BASE_DIR"]}/ssl:/etc/nginx/ssl` }
@@ -840,13 +838,13 @@ the Config Sync Group.
         <Docker
             name="nginx-oss-2"
             desc="NGINX OSS 1.29.3 with Agent."
-            image="docker-registry.nginx.com/nginx/agentv3:1.29.3-alpine"
+            image="docker-registry.nginx.com/nginx/agentv3:1.31.1-alpine"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
                 { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
                 { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}-oss` },
+                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}-oss`, resolveTemplates: true },
             ]}
             attrs={[
                 { name: "volume", value: `${process.env["CONTAINER_MOUNT_BASE_DIR"]}/ssl:/etc/nginx/ssl` }
@@ -894,8 +892,8 @@ Time to clean up the remaining resources you created in this part of the lab. As
     <DockerContainer>
         <Docker
             name="nginx-plus-1"
-            desc="NGINX Plus R36 with Agent."
-            image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+            desc="NGINX Plus R37 with Agent."
+            image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
@@ -910,14 +908,14 @@ Time to clean up the remaining resources you created in this part of the lab. As
         />
         <Docker
             name="nginx-plus-2"
-            desc="NGINX Plus R36 with Agent."
-            image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+            desc="NGINX Plus R37 with Agent."
+            image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
                 { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
                 { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}` },
+                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}`, resolveTemplates: true },
                 { name: "NGINX_LICENSE_JWT", isVariable: true, isSecret: true }
             ]}
             attrs={[
@@ -928,13 +926,13 @@ Time to clean up the remaining resources you created in this part of the lab. As
         <Docker
             name="nginx-oss-1"
             desc="NGINX OSS 1.29.3 with Agent."
-            image="docker-registry.nginx.com/nginx/agentv3:1.29.3-alpine"
+            image="docker-registry.nginx.com/nginx/agentv3:1.31.1-alpine"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
                 { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
                 { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}-oss` },
+                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}-oss`, resolveTemplates: true },
             ]}
             attrs={[
                 { name: "volume", value: `${process.env["CONTAINER_MOUNT_BASE_DIR"]}/ssl:/etc/nginx/ssl` }
@@ -943,21 +941,19 @@ Time to clean up the remaining resources you created in this part of the lab. As
         <Docker
             name="nginx-oss-2"
             desc="NGINX OSS 1.29.3 with Agent."
-            image="docker-registry.nginx.com/nginx/agentv3:1.29.3-alpine"
+            image="docker-registry.nginx.com/nginx/agentv3:1.31.1-alpine"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
                 { name: "NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY", value: "false" },
                 { name: "NGINX_AGENT_COMMAND_AUTH_TOKEN", isVariable: true, isSecret: true },
-                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${process.env["PETNAME"]}-oss` },
+                { name: "NGINX_AGENT_LABELS", value: `config-sync-group=${PETNAME}-oss`, resolveTemplates: true },
             ]}
             attrs={[
                 { name: "volume", value: `${process.env["CONTAINER_MOUNT_BASE_DIR"]}/ssl:/etc/nginx/ssl` }
             ]}
         />
     </DockerContainer>
-
-    > **Note:** If some of the instances above initially show a green **Run** button, you will need to refresh the lab guide page.
 
 1. From the NGINX One console, in the left-hand menu in the *Manage* section, select *Instances*.
 

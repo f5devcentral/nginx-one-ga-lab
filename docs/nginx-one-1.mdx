@@ -124,8 +124,8 @@ Now that we have a data plane key, we can attach our first NGINX instance to the
     <DockerContainer>
         <Docker  
             name="nginx-plus-1"
-            desc="NGINX Plus R36 with Agent."
-            image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+            desc="NGINX Plus R37 with Agent."
+            image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
             env={[
                 { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
                 { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },

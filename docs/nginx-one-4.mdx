@@ -67,8 +67,8 @@ Now that we have a data plane key, we can attach a new NGINX OSS instance to the
    <DockerContainer>
      <Docker
        name="nginx-plus-4"
-       desc="NGINX Plus R36 with Agent."
-       image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+       desc="NGINX Plus R37 with Agent."
+       image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
        env={[
            { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
            { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
@@ -277,8 +277,8 @@ Time to clean up the remaining resources you created in this part of the lab. As
    <DockerContainer>
      <Docker
        name="nginx-plus-4"
-       desc="NGINX Plus R36 with Agent."
-       image="private-registry.nginx.com/nginx-plus/agentv3:r36-debian"
+       desc="NGINX Plus R37 with Agent."
+       image="private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian"
        env={[
            { name: "NGINX_AGENT_COMMAND_SERVER_PORT", value: "443" },
            { name: "NGINX_AGENT_COMMAND_SERVER_HOST", value: "agent.connect.nginx.com" },
@@ -292,8 +292,6 @@ Time to clean up the remaining resources you created in this part of the lab. As
        ]}
      />
    </DockerContainer>
-
-   > **Note:** If the instance above initially shows a green **Run** button, you will need to refresh the lab guide page.
 
 1. From the NGINX One console, in the left-hand menu in the _Manage_ section, select _Instances_.
 

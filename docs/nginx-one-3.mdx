@@ -79,13 +79,13 @@ Config Sync Group you created above. In the command below, take the following ac
     ![Instance Details](media/part3-02.png)
 
 <APICheck
-url="http://10.1.1.4"
+url="http://10.1.1.6"
 targetStatusCode={200}
 />
 
 ## Manually Configure NGINX in Docker
 
-The **Lab Framework** from the UDF environment has **Docker** installed and is setup so it can run an NGINX Plus container image. The container image we will use here is **private-registry.nginx.com/nginx-plus/agent:r32-debian** which has NGINX Plus with the Agent. If you want to see a list of all NGINX Plus with Agent image tags, refer to the [documentation](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-docker/#list-all-tags).
+The **Lab Framework** from the UDF environment has **Docker** installed and is setup so it can run an NGINX Plus container image. The container image we will use here is **private-registry.nginx.com/nginx-plus/agent:r37.3-debian** which has NGINX Plus with the Agent. If you want to see a list of all NGINX Plus with Agent image tags, refer to the [documentation](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-docker/#list-all-tags).
 
 1. In the NGINX One Console, go to the *Details* page of the last Config Sync Group you created.
 
@@ -119,15 +119,16 @@ command below, take the following actions:
 
     ```shell
     sudo docker run \
-    --env=NMS_SERVER_GRPCPORT=443 \
-    --env=NMS_SERVER_HOST=agent.connect.nginx.com \
-    --env=NGINX_AGENT_INSTANCE_GROUP={{petname}}-manual \
-    --env=NMS_TLS_ENABLE=true \
+    --env-file /home/ubuntu/nginx-one-ga-lab/.env \
+    --env=NGINX_AGENT_COMMAND_SERVER_PORT=443 \
+    --env=NGINX_AGENT_COMMAND_SERVER_HOST=agent.connect.nginx.com \
+    --env=NGINX_AGENT_LABELS="config-sync-group={{petname}}-manual" \
+    --env=NGINX_AGENT_COMMAND_AUTH_TOKEN="data-plane-key" \
+    --env NGINX_AGENT_COMMAND_TLS_SKIP_VERIFY=false \
     --restart=always \
     --runtime=runc \
     -p 8080:80 \
-    --env=NMS_SERVER_TOKEN="data-plane-key" \
-    -d private-registry.nginx.com/nginx-plus/agent:r32-debian
+    -d private-registry.nginx.com/nginx-plus/agentv3:r37.3-debian
     ```
 
 1. In the NGINX One Console, navigate to *Instances*. You will see a new NGINX Plus instance added to the NGINX One Console. This instance will be randomly named based on the Docker container that was created, since a name was not provided.
@@ -137,7 +138,7 @@ command below, take the following actions:
 1. Use the API Check below to ensure that the NGINX instance is responding.
 
 <APICheck
-url="http://10.1.1.7:8080"
+url="http://10.1.1.4:8080"
 targetStatusCode={200}
 />
 
