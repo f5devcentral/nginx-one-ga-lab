@@ -1,6 +1,6 @@
 services:
   lab-framework-core:
-    image: ghcr.io/f5devcentral/lab-framework-core:sha-16d186e
+    image: ghcr.io/f5devcentral/lab-framework-core:sha-2aa133b
     pull_policy: always
     restart: always
     ports:
